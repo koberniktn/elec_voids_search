@@ -24,7 +24,7 @@ def run_screening(
     """Единый полный скрининг одной структуры.
 
     Сетка и Вороной → объединение → кластеры → симметрия → геометрия
-    → заданные независимые или последовательные ветки координации и Li–Li.
+    → заданные независимые или последовательные ветки координации и расстояния до занятого иона.
     Сохраняем результаты только после завершения всех этапов.
     """
 
@@ -66,7 +66,7 @@ def run_screening(
     geometry = screen_geometry(structure, sites['nonequivalent'], settings)
     search = assemble_search_result(structure, structure_path, settings, sites, geometry)
 
-    # 6. Финальные этапы скрининга - Li-Li критерий и критерий координационного окружения
+    # 6. Финальные этапы скрининга - критерий расстояния до занятого иона и критерий координационного окружения
 
     final = screen_geometry_candidates(
         structure, geometry['geometry'], settings.geometry_oxidation_states, final_settings,

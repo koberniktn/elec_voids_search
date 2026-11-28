@@ -73,6 +73,13 @@ def run_structures(
         notes[name] = dict(
             seconds=round(perf_counter() - start, 2),
             warnings=sorted({str(item.message) for item in captured}),
+            warning_details=[
+                dict(message=message, category=category, filename=filename, lineno=lineno)
+                for message, category, filename, lineno in sorted({
+                    (str(item.message), item.category.__name__, item.filename, item.lineno)
+                    for item in captured
+                })
+            ],
         )
 
     report = (

@@ -35,14 +35,14 @@ def continue_from_saved_geometry(
     config=None,
     output_dir=None,
 ):
-    """Продолжаем с геометрии независимо от прежнего решения Li–Li."""
+    """Продолжаем с геометрии независимо от прежнего решения фильтра расстояния до занятого иона."""
 
     if output_dir is not None and Path(output_dir).exists():
         raise FileExistsError(f'Output directory already exists: {output_dir}')
     structure_path, candidates_csv = (Path(structure_path), Path(candidates_csv))
     structure = Structure.from_file(structure_path)
 
-    # Прежний результат Li–Li не ограничивает вход в новые ветки.
+    # Прежний результат фильтра расстояния до занятого иона не ограничивает вход в новые ветки.
     result = screen_geometry_candidates(
         structure,
         read_geometry_candidates(candidates_csv),

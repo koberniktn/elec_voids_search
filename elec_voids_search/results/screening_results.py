@@ -54,9 +54,9 @@ def screening_tables(results):
         ))
         canonical = {
             ('coordination',): ('07_coordination', 'Координация'),
-            ('li_distance',): ('08_li_distance', 'Li–Li'),
-            ('coordination', 'li_distance'): ('09_both', 'Коорд. → Li–Li'),
-            ('li_distance', 'coordination'): ('09_both', 'Li–Li → коорд.'),
+            ('li_distance',): ('08_li_distance', 'ion–ion'),
+            ('coordination', 'li_distance'): ('09_both', 'Коорд. → ion–ion'),
+            ('li_distance', 'coordination'): ('09_both', 'ion–ion → коорд.'),
         }
 
         # Имена маршрутов пользователь может менять; смысл задаёт последовательность.

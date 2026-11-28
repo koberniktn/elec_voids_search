@@ -171,7 +171,9 @@ def screen_geometry_candidates(structure, geometry_candidates, oxidation_states,
         combined[f'branch_{name}_status'] = combined.candidate_id.map(branch_status)
         stopped = pd.concat(rejected_parts + indeterminate_parts, ignore_index=True)
         stopped_by_id = stopped.set_index('candidate_id').stopped_at_filter
-        combined[f'branch_{name}_stopped_at_filter'] = combined.candidate_id.map(stopped_by_id).fillna('')
+        combined[f'branch_{name}_stopped_at_filter'] = (
+            combined.candidate_id.map(stopped_by_id).astype(object).fillna('')
+        )
 
     # Пропущенный фильтр не считается отказом: статус not_evaluated.
     for key, cache in session.evaluations.items():
@@ -183,7 +185,7 @@ def screen_geometry_candidates(structure, geometry_candidates, oxidation_states,
 
         if not cache:
             combined[status] = 'not_evaluated'
-        combined[status] = combined[status].fillna('not_evaluated')
+        combined[status] = combined[status].astype(object).fillna('not_evaluated')
 
 
     def group(row):
